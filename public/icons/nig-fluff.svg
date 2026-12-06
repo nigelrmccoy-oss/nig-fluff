@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nig-Fluff">
+  <title>Nig-Fluff</title>
+  <circle cx="32" cy="32" r="30" fill="#ffd2e8" stroke="#ff8fc8" stroke-width="2"/>
+  <path d="M15 26 L17 5 L29 16 Z" fill="#ff8fc8"/><path d="M49 26 L47 5 L35 16 Z" fill="#ff8fc8"/>
+  <path d="M18 23 L19 11 L26 17 Z" fill="#ffc6e0"/><path d="M46 23 L45 11 L38 17 Z" fill="#ffc6e0"/>
+  <ellipse cx="32" cy="36" rx="22" ry="20" fill="#ff8fc8"/>
+  <ellipse cx="32" cy="42" rx="13" ry="11" fill="#fff0f7"/>
+  <circle cx="23" cy="30" r="8" fill="#fff"/><circle cx="41" cy="30" r="8" fill="#fff"/>
+  <circle cx="24" cy="31" r="4.5" fill="#2b1f5a"/><circle cx="40" cy="31" r="4.5" fill="#2b1f5a"/>
+  <circle cx="25.8" cy="29" r="1.6" fill="#fff"/><circle cx="41.8" cy="29" r="1.6" fill="#fff"/>
+  <path d="M28 37 L36 37 L32 44 Z" fill="#ffb347"/><ellipse cx="32" cy="47" rx="2.6" ry="2" fill="#ff4d73"/>
+  <ellipse cx="22" cy="57" rx="6" ry="3" fill="#ffb347"/><ellipse cx="42" cy="57" rx="6" ry="3" fill="#ffb347"/>
+</svg>

@@ -1,0 +1,21 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,Segoe UI,sans-serif;background:#1d1830;color:#fff}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+button,select,input{font:inherit}
+button{background:#ffffffee;color:#2b2150;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;box-shadow:0 2px 0 #0003}
+button:hover{background:#fff}button.on{background:#ffd84a}button:active{transform:translateY(1px)}
+#top{position:fixed;top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.logo{font-size:20px;text-shadow:0 2px 0 #0006;margin-right:6px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}#tabs button{padding:5px 12px;background:#ffffff99}#tabs button.sel{background:#fff}
+#hud{position:fixed;right:8px;top:56px;width:230px;background:#241c48d9;border-radius:14px;padding:12px;font-size:13px;line-height:1.35;max-height:calc(100% - 140px);overflow:auto}
+#hud h3{margin:0 0 4px;font-size:16px;cursor:pointer}.meter{height:8px;background:#fff2;border-radius:6px;margin:2px 0 7px;overflow:hidden}.meter i{display:block;height:100%}
+.words{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.words span{background:#ffffff22;border-radius:8px;padding:1px 7px;font-size:12px}
+#bubble{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:#2b2150;border-radius:18px;padding:8px 18px;font-weight:700;font-size:20px;box-shadow:0 3px 0 #0004;max-width:70vw;text-align:center}
+#bubble small{display:block;font-size:12px;font-weight:500;color:#6b5a9a}
+#bar{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(96vw,900px)}
+#help{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;opacity:.7}
+dialog{border:0;border-radius:16px;padding:18px;background:#2b2150;color:#fff;max-width:640px;width:92vw}dialog::backdrop{background:#000a}
+.cards{display:flex;gap:10px;flex-wrap:wrap}.card{flex:1;min-width:150px;background:#ffffff18;border:2px solid transparent;border-radius:12px;padding:10px;cursor:pointer}.card.sel{border-color:#ffd84a}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.sw b{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;display:block}.sw b.sel{border-color:#fff}
+dialog label{display:block;margin:6px 0}dialog input[type=text]{padding:6px 10px;border-radius:8px;border:0;width:180px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}

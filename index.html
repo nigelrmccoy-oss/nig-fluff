@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nig-Fluff</title><link rel="icon" href="./icons/nig-fluff.svg"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="dim"></div>
+<header id="top">
+  <b class="logo">Nig-Fluff</b>
+  <span id="tabs"></span>
+  <button id="b-adopt">+ Adopt</button>
+  <button id="b-scene">Scene: Bedroom</button>
+  <button id="b-friend">Friend toy: off</button>
+  <button id="b-menu">Menu</button>
+</header>
+<aside id="hud"></aside>
+<div id="bubble" hidden></div>
+<nav id="bar">
+  <button data-act="tummy" title="T">Tummy</button><button data-act="back" title="B">Pet back</button>
+  <button data-act="tickle" title="K">Tickle</button><button data-act="feed" title="F">Feed</button>
+  <button data-act="flip" title="U">Flip</button><button data-act="light" title="L">Cover light</button>
+  <button data-act="clap" title="C">Clap</button><button data-act="dance" title="D">Dance</button>
+  <button data-act="ir" title="I">IR chat</button>
+</nav>
+<div id="help">Click the tummy, tongue, ears or back switch. Drag across the fur to tickle. Drag empty space to orbit. Keys: T B K F U L C D I</div>
+<dialog id="dlg"></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
