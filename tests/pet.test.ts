@@ -83,6 +83,14 @@ describe('interaction', () => {
     expect(interact(s, 'tickle', 1600, seeded(), l).egg).toBe('giggle-fit');
     expect(s.stats.eggs).toContain('giggle-fit');
   });
+  it('upside-down-lullaby fires only for flip,tummy,tummy in order', () => {
+    const l1 = (['flip', 'tummy', 'tummy'] as const).map((ev, i) => ({ ev, t: i * 200 }));
+    expect(detectEgg(l1, 400)).toBe('upside-down-lullaby');
+    const l2 = (['flip', 'tummy', 'back', 'tummy'] as const).map((ev, i) => ({ ev, t: i * 200 }));
+    expect(detectEgg(l2, 600)).toBeUndefined();
+    const l3 = (['tummy', 'flip', 'tummy'] as const).map((ev, i) => ({ ev, t: i * 200 }));
+    expect(detectEgg(l3, 400)).toBeUndefined();
+  });
 });
 
 describe('learning to talk', () => {

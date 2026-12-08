@@ -64,7 +64,7 @@ export const EGGS: EggRule[] = [
   { name: 'upside-down-lullaby', test: (l, n) => {
       const w = l.filter(e => e.t >= n - 8000);
       const i = w.findIndex(e => e.ev === 'flip');
-      return i >= 0 && w.slice(i).filter(e => e.ev === 'tummy').length >= 2;
+      return i >= 0 && i + 2 < w.length && w[i].ev === 'flip' && w[i+1].ev === 'tummy' && w[i+2].ev === 'tummy';
     } },
 ];
 
@@ -78,6 +78,7 @@ export function interact(
   log: { ev: EventKind; t: number }[] = [{ ev, t: now }],
 ): Reaction {
   const r: Reaction = { anim: 'none', say: null, taught: [] };
+  const wasSleeping = s.sleeping;
   const wake = (grumpy: boolean) => {
     if (!s.sleeping) return false;
     s.sleeping = false; s.mood = clamp(s.mood - (grumpy ? 8 : 0)); r.anim = 'wake'; r.say = utter(s, ev, rnd, 2); return true;
@@ -106,7 +107,7 @@ export function interact(
     case 'ir': s.stats.ir++; if (s.sleeping) break; s.mood = clamp(s.mood + 5); learn(); r.anim = 'happy'; r.say = utter(s, ev, rnd, 3); break;
     case 'dance': s.stats.dances++; if (s.sleeping) break; s.mood = clamp(s.mood + 8); s.energy = clamp(s.energy - 4); learn(); r.anim = 'dance'; r.say = utter(s, ev, rnd, 3); break;
   }
-  const egg = r.anim === 'wake' && ev !== 'light' ? undefined : detectEgg(log, now);
+  const egg = wasSleeping && !s.sleeping ? undefined : detectEgg(log, now);
   if (egg) {
     r.egg = egg;
     if (!s.stats.eggs.includes(egg)) s.stats.eggs.push(egg);
