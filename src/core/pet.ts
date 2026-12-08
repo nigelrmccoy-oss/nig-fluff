@@ -24,6 +24,7 @@ export function applyElapsed(s: ToyState, dtMs: number, capMs = OFFLINE_CAP_MS):
   const h = dt / HOUR;
   const ed = EDITIONS[s.edition];
   s.ageMs += dt;
+  const hungerBefore = s.hunger;
   s.hunger = clamp(s.hunger + ed.hungerPerHour * h);
   if (s.sleeping) {
     s.energy = clamp(s.energy + 14 * h);
@@ -35,7 +36,15 @@ export function applyElapsed(s: ToyState, dtMs: number, capMs = OFFLINE_CAP_MS):
     s.mood = clamp(s.mood + (target - s.mood) * Math.min(1, h * 0.5));
     if (s.energy < 12 || (dt > 3 * HOUR && s.energy < 35)) s.sleeping = true;
   }
-  if (!s.sick && s.hunger >= 95 && dt >= 2 * HOUR) { s.sick = true; s.cureFeeds = 3; }
+  const isOffline = capMs !== Infinity && dt >= 10 * 60 * 1000;
+  if (!s.sick && s.hunger >= 95 && dt >= 2 * HOUR) {
+    if (isOffline && hungerBefore < 95) {
+      s.hunger = 94;
+    } else {
+      s.sick = true;
+      s.cureFeeds = 3;
+    }
+  }
   return s;
 }
 

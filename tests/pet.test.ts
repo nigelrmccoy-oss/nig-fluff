@@ -33,6 +33,24 @@ describe('hunger and time', () => {
     applyElapsed(s, 5 * HOUR);
     expect(s.energy).toBeGreaterThan(50);
   });
+  it('offline 12 h does not make a baby sick and caps hunger at 94', () => {
+    const b = mk('baby'); b.hunger = 20;
+    applyElapsed(b, 12 * HOUR);
+    expect(b.sick).toBe(false);
+    expect(b.hunger).toBeLessThanOrEqual(94);
+  });
+  it('offline 12 h does not make a classic sick and caps hunger at 94', () => {
+    const c = mk('classic'); c.hunger = 20;
+    applyElapsed(c, 12 * HOUR);
+    expect(c.sick).toBe(false);
+    expect(c.hunger).toBeLessThanOrEqual(94);
+  });
+  it('offline 12 h does not make a deluxe sick and caps hunger at 94', () => {
+    const d = mk('deluxe'); d.hunger = 20;
+    applyElapsed(d, 12 * HOUR);
+    expect(d.sick).toBe(false);
+    expect(d.hunger).toBeLessThanOrEqual(94);
+  });
 });
 
 describe('interaction', () => {
