@@ -29,7 +29,7 @@ export function applyElapsed(s: ToyState, dtMs: number, capMs = OFFLINE_CAP_MS):
   if (s.sleeping) {
     s.energy = clamp(s.energy + 14 * h);
     s.mood = clamp(s.mood + (60 - s.mood) * Math.min(1, h * 0.3));
-    if (s.energy >= 98 && dt > 6 * HOUR) s.sleeping = false;
+    if (s.energy >= 98 && !s.darkSleep) s.sleeping = false;
   } else {
     s.energy = clamp(s.energy - 4 * ed.sleepy * h);
     const target = s.hunger > 70 ? 15 : s.sick ? 20 : 55;
@@ -81,7 +81,7 @@ export function interact(
   const wasSleeping = s.sleeping;
   const wake = (grumpy: boolean) => {
     if (!s.sleeping) return false;
-    s.sleeping = false; s.mood = clamp(s.mood - (grumpy ? 8 : 0)); r.anim = 'wake'; r.say = utter(s, ev, rnd, 2); return true;
+    s.sleeping = false; s.darkSleep = false; s.mood = clamp(s.mood - (grumpy ? 8 : 0)); r.anim = 'wake'; r.say = utter(s, ev, rnd, 2); return true;
   };
   const learn = () => {
     const t = teach(s, ev, rnd);
@@ -101,8 +101,8 @@ export function interact(
       break;
     case 'flip': s.stats.flips++; if (wake(true)) break; s.mood = clamp(s.mood - 8); learn(); r.anim = 'upset'; r.say = utter(s, ev, rnd, 3); break;
     case 'unflip': s.mood = clamp(s.mood + 2); learn(); if (!s.sleeping) { r.anim = 'happy'; r.say = utter(s, ev, rnd, 2); } break;
-    case 'dark': learn(); if (!s.sleeping) { s.sleeping = true; r.anim = 'sleep'; r.say = utter(s, ev, rnd, 2); } break;
-    case 'light': if (s.sleeping && s.energy < 40) { wake(true); } else if (s.sleeping) { wake(false); } else { r.anim = 'wake'; } learn(); break;
+    case 'dark': learn(); if (!s.sleeping) { s.sleeping = true; s.darkSleep = true; r.anim = 'sleep'; r.say = utter(s, ev, rnd, 2); } break;
+    case 'light': s.darkSleep = false; if (s.sleeping && s.energy < 40) { wake(true); } else if (s.sleeping) { wake(false); } else { r.anim = 'wake'; } learn(); break;
     case 'loud': s.stats.claps++; if (wake(true)) break; s.mood = clamp(s.mood + 2); learn(); r.anim = 'listen'; r.say = utter(s, ev, rnd, 2); break;
     case 'ir': s.stats.ir++; if (s.sleeping) break; s.mood = clamp(s.mood + 5); learn(); r.anim = 'happy'; r.say = utter(s, ev, rnd, 3); break;
     case 'dance': s.stats.dances++; if (s.sleeping) break; s.mood = clamp(s.mood + 8); s.energy = clamp(s.energy - 4); learn(); r.anim = 'dance'; r.say = utter(s, ev, rnd, 3); break;

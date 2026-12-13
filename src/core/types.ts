@@ -19,6 +19,7 @@ export interface ToyState {
   mood: number; // 0 grumpy .. 100 delighted
   energy: number; // 0 exhausted .. 100 rested
   sleeping: boolean;
+  darkSleep?: boolean; // put to sleep by covering the light; stays asleep until uncovered
   sick: boolean;
   cureFeeds: number; // feeds still needed to cure sickness
   exposure: Record<string, number>;

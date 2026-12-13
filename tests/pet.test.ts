@@ -33,6 +33,18 @@ describe('hunger and time', () => {
     applyElapsed(s, 5 * HOUR);
     expect(s.energy).toBeGreaterThan(50);
   });
+  it('sleeping toy wakes by itself when rested (live-style steps)', () => {
+    const s = mk(); s.sleeping = true; s.energy = 10;
+    for (let i = 0; i < 2880; i++) applyElapsed(s, 10000, Infinity);
+    expect(s.sleeping).toBe(false);
+  });
+  it('toy put to sleep by covering the light stays asleep until uncovered', () => {
+    const s = mk(); s.energy = 100; interact(s, 'dark', 0, seeded());
+    expect(s.sleeping).toBe(true);
+    for (let i = 0; i < 50; i++) applyElapsed(s, 10000, Infinity);
+    expect(s.sleeping).toBe(true);
+    interact(s, 'light', 1, seeded()); expect(s.sleeping).toBe(false);
+  });
   it('offline 12 h does not make a baby sick and caps hunger at 94', () => {
     const b = mk('baby'); b.hunger = 20;
     applyElapsed(b, 12 * HOUR);
