@@ -1,6 +1,6 @@
 {
   "name": "nig-fluff",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Nig-Fluff: an original furry owl-hamster talking toy in the browser (Vite + TypeScript + Three.js). Not affiliated with any toy company.",
   "license": "MIT",
