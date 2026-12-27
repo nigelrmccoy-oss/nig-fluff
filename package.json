@@ -1,6 +1,6 @@
 {
   "name": "nig-fluff",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Nig-Fluff: an original furry owl-hamster talking toy in the browser (Vite + TypeScript + Three.js). Not affiliated with any toy company.",
   "license": "MIT",
@@ -12,7 +12,9 @@
     "test": "vitest run",
     "model": "blender --background --python scripts/make-toy.py"
   },
-  "dependencies": { "three": "^0.170.0" },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
   "devDependencies": {
     "@types/three": "^0.170.0",
     "fake-indexeddb": "^6.0.0",

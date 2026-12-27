@@ -35,7 +35,7 @@ class App {
   speed = 10; covered = false; coverSince = 0; light = 1; danceOn = false; beat = 0; friendOn = false;
   seq = new Sequencer(this.voice, b => this.onBeat(b));
   ray = new THREE.Raycaster(); drag: { view: ToyView; moved: number; x: number; y: number; part: string } | null = null;
-  clock = new THREE.Clock(); t = 0; secAcc = 0; saveAcc = 0; micOn = false; micAnalyser?: AnalyserNode; micCool = 0; bubbleTimer = 0;
+  clock = new THREE.Clock(); t = 0; secAcc = 0; saveAcc = 0; micOn = false; micAnalyser?: AnalyserNode; micStream?: MediaStream; micSource?: MediaStreamAudioSourceNode; micCool = 0; bubbleTimer = 0;
 
   async init() {
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio)); this.renderer.shadowMap.enabled = true;
@@ -343,9 +343,28 @@ class App {
     (d.querySelector('#m-close') as HTMLElement).onclick = () => d.close(); d.showModal();
   }
   async setMic(on: boolean) {
-    if (!on) { this.micAnalyser = undefined; this.micOn = false; return; }
-    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); const c = this.voice.ensure(); const an = c.createAnalyser(); an.fftSize = 512; c.createMediaStreamSource(st).connect(an); this.micAnalyser = an; this.micOn = true; }
-    catch { this.say('', 3000, 'Microphone not allowed. Use the Clap button.'); this.micOn = false; }
+    if (!on) { this.releaseMic(); this.micOn = false; return; }
+    // Plain HTTP over the LAN is not a secure context, so browsers hide mediaDevices there.
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.micOn = false;
+      const box = document.querySelector<HTMLInputElement>('#m-mic'); if (box) box.checked = false;
+      this.say('', 5000, 'Microphone needs HTTPS or localhost, so it is unavailable on this plain HTTP address. Use the Clap button instead.');
+      return;
+    }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.releaseMic();
+      const c = this.voice.ensure(); const an = c.createAnalyser(); an.fftSize = 512;
+      const src = c.createMediaStreamSource(st); src.connect(an);
+      this.micStream = st; this.micSource = src; this.micAnalyser = an; this.micOn = true;
+    }
+    catch { this.releaseMic(); this.say('', 3000, 'Microphone not allowed. Use the Clap button.'); this.micOn = false; }
+  }
+  /** Stop every microphone track so the browser mic indicator goes off and the device is released. */
+  releaseMic() {
+    try { this.micSource?.disconnect(); } catch { /* already disconnected */ }
+    this.micStream?.getTracks().forEach(tr => tr.stop());
+    this.micStream = undefined; this.micSource = undefined; this.micAnalyser = undefined;
   }
   pollMic() {
     const a = this.micAnalyser!; const buf = new Uint8Array(a.fftSize); a.getByteTimeDomainData(buf);
